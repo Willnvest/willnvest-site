@@ -87,7 +87,6 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.55rem
 .chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;font-weight:600;font-size:.9rem}
 .chip.active{color:#1d1403;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent}
 .panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,224,138,.12);padding:28px}
-.demo{border:1px solid rgba(224,17,95,.4);background:rgba(224,17,95,.08);color:#ffd3e2;border-radius:14px;padding:14px 18px;font-size:.92rem;margin-bottom:24px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:20px}
 .kpi{padding:24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));box-shadow:0 18px 38px rgba(0,0,0,.45)}
 .kpi span{color:var(--muted);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
@@ -278,12 +277,12 @@ footer a{color:var(--gold2);text-decoration:none;margin-left:18px}
 <p class="crumb">Réglages · Paramètres</p>
 <h1>Paramètres</h1>
 <p class="lead">Profil, notifications et préférences de votre espace WILL'N VEST.</p>
-<div class="demo" style="margin-top:24px">Prototype : les préférences sont conservées dans ce navigateur. Elles seront rattachées à votre compte Supabase Auth une fois l'authentification branchée (mot de passe haché, données isolées par utilisateur).</div>
+<div id="wvLoginInvite" class="panel" style="margin-top:24px;display:none"><b>Connectez-vous pour accéder à vos paramètres.</b><p style="color:var(--muted)">Votre profil, vos préférences et votre mot de passe sont rattachés à votre compte.</p><p style="margin:0"><a class="btn small" href="abonnes.html#connexion">Se connecter</a> <a class="btn ghost small" href="abonnes.html">Créer un compte</a></p></div>
 <div class="cols">
 <div class="panel"><h2 style="margin-top:0;font-size:1.3rem">Profil</h2>
 <form id="profileForm">
 <label for="setName">Nom affiché</label><input id="setName" type="text" placeholder="Votre nom">
-<label for="setEmail">Adresse e-mail</label><input id="setEmail" type="email" placeholder="vous@exemple.fr">
+<label for="setEmail">Adresse e-mail</label><input id="setEmail" type="email" placeholder="vous@exemple.fr" readonly aria-readonly="true"><p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">Adresse de connexion, en lecture seule ici. Pour la changer, écrivez à <a href="mailto:contact@willnvest.fr" style="color:var(--gold2)">contact@willnvest.fr</a> depuis cette adresse : le changement exige une confirmation par e-mail.</p>
 <button class="btn" type="submit" style="margin-top:20px">Enregistrer</button></form>
 <div class="ok" id="prefOk"></div></div>
 <div class="panel"><h2 style="margin-top:0;font-size:1.3rem">Notifications</h2>
@@ -297,7 +296,7 @@ footer a{color:var(--gold2);text-decoration:none;margin-left:18px}
 <label class="switch"><input type="checkbox" data-pref="favUpdates" checked><i></i></label></div><div style="margin-top:8px"><b>Mises à jour automatiques</b><p style="color:var(--muted)">Concerne vos applications téléchargées et vos favoris. Dans tous les cas, la mise à jour s’installe par-dessus l’ancienne version, sans désinstallation ni réinstallation manuelle.</p>
 <label class="wv-radio-row"><input type="radio" name="wvUpdatePref" value="auto"><span><b>Installer dès disponibilité</b><br><span style="color:var(--muted)">La nouvelle version s’installe automatiquement dès qu’elle est publiée.</span></span></label>
 <label class="wv-radio-row"><input type="radio" name="wvUpdatePref" value="ask"><span><b>Me proposer d’abord</b><br><span style="color:var(--muted)">La mise à jour apparaît dans votre profil et vos notifications ; vous touchez « Mettre à jour » quand vous le souhaitez.</span></span></label></div>
-<p class="fav-note">Démonstration : vos favoris et ces préférences sont enregistrés sur cet appareil. Les notifications par e-mail seront envoyées dès le branchement du compte Supabase.</p>
+<p class="fav-note">Ces préférences sont enregistrées sur votre compte. Les mises en ligne et mises à jour de vos favoris et applications téléchargées apparaissent dans votre profil et vos notifications sur le site ; les notifications par e-mail ne sont pas encore activées.</p>
 <div class="switch-row"><div><b>Informations techniques</b><p>Actualités techniques de la plateforme.</p></div>
 <label class="switch"><input type="checkbox" data-pref="dev"><i></i></label></div>
 <div class="switch-row"><div><b>Offres et annonces</b><p>Communications commerciales occasionnelles.</p></div>
@@ -305,20 +304,20 @@ footer a{color:var(--gold2);text-decoration:none;margin-left:18px}
 </div></div>
 <h2>Compte</h2>
 <div class="panel">
-<div class="switch-row"><div><b>Mot de passe</b><p>Changement protégé : confirmation par e-mail obligatoire avant validation.</p></div><button class="btn ghost small" id="changePwdBtn" type="button">Changer mon mot de passe</button></div>
+<div class="switch-row"><div><b>Mot de passe</b><p>Changement protégé : votre mot de passe actuel est exigé avant validation.</p></div><button class="btn ghost small" id="changePwdBtn" type="button">Changer mon mot de passe</button></div>
 <div class="pwd-box" id="changePwdBox" style="display:none;border-top:0;margin-top:0">
 <form id="changePwdForm" novalidate>
+<label for="curPwd">Mot de passe actuel</label><input id="curPwd" type="password" autocomplete="current-password">
 <label for="chgPwd">Nouveau mot de passe</label><input id="chgPwd" type="password" autocomplete="new-password">
-<ul class="pwd-rules"><li>10 caractères minimum, avec majuscule, minuscule et chiffre</li><li>Un e-mail de confirmation vous sera envoyé : le changement ne prendra effet qu'après confirmation</li></ul>
+<ul class="pwd-rules"><li>10 caractères minimum, avec majuscule, minuscule et chiffre</li><li>Votre mot de passe actuel est vérifié avant le changement</li></ul>
 <label for="chgPwd2">Confirmer le nouveau mot de passe</label><input id="chgPwd2" type="password" autocomplete="new-password">
 <div class="err" id="errChgPwd"></div>
-<button class="btn" type="submit" style="margin-top:12px">Recevoir l'e-mail de confirmation</button>
+<button class="btn" type="submit" style="margin-top:12px">Changer mon mot de passe</button>
 <div class="ok" id="okChgPwd"></div>
-<p style="margin-top:14px"><button class="btn ghost small" id="confirmPwdBtn" type="button" style="display:none">J'ai confirmé par e-mail (démonstration)</button></p>
 </form>
-<p style="color:var(--muted);font-size:.88rem">Démonstration : aucun e-mail n'est envoyé et aucun mot de passe n'est modifié. En réel, Supabase Auth hachera le nouveau mot de passe et ne l'activera qu'après confirmation par e-mail.</p>
+<p style="color:var(--muted);font-size:.88rem">Votre nouveau mot de passe est haché et jamais stocké en clair. Mot de passe actuel oublié ? Déconnectez-vous puis utilisez « Mot de passe oublié ? » dans l'espace abonnés.</p>
 </div>
-<div class="switch-row" style="border-bottom:0"><div><b>Supprimer mon compte</b><p>Action irréversible, disponible avec le compte réel.</p></div><span class="badge grey">Bientôt</span></div>
+<div class="switch-row" style="border-bottom:0"><div><b>Supprimer mon compte</b><p>Action irréversible : pour l'instant, la suppression se demande au support, qui effacera votre compte et vos données associées.</p></div><a class="btn ghost small" href="support.html?produit=site-willnvest">Demander la suppression</a></div>
 </div></main>
 <footer><div>© 2026 WILL'N VEST — Marketplace de produits numériques</div>
 <div><a href="contact.html">Contact</a><a href="support.html">Signaler / proposer</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div></footer>
@@ -349,9 +348,9 @@ if(gs){gs.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=gs.value.tr
 const PK='wv-prefs';
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
 $$('[data-pref]').forEach(sw=>{const k=sw.dataset.pref;if(k in prefs)sw.checked=prefs[k];
- sw.onchange=()=>{prefs[k]=sw.checked;localStorage.setItem(PK,JSON.stringify(prefs));$('#prefOk').textContent='Préférences enregistrées dans ce navigateur (prototype).'}});
+ sw.onchange=()=>{prefs[k]=sw.checked;localStorage.setItem(PK,JSON.stringify(prefs));$('#prefOk').textContent='Préférences enregistrées.'}});
 const pf=$('#profileForm');
-if(pf)pf.onsubmit=e=>{e.preventDefault();$('#prefOk').textContent='Prototype : le profil réel sera enregistré via Supabase.'};
+if(pf)pf.onsubmit=e=>{e.preventDefault();$('#prefOk').textContent=''};
 </script>
 
 <button class="wv-help-btn" id="wvHelpBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Aide</button>
@@ -370,9 +369,9 @@ var MAIL='contact@willnvest.fr';
 var SUGGESTIONS=['Créer un compte','Mot de passe oublié','Mes Heures : qui peut l\u2019utiliser ?','Jouer à Snack','Produits en développement','Signaler un bug ou une idée','Favoris et notifications','Mises à jour des applications','Contacter WILL\u2019N VEST'];
 var KB=[{k:['mise a jour','mises a jour','mettre a jour','nouvelle version','reinstaller','desinstaller','installer la mise'], a:'Quand une application que vous avez téléchargée ou mise en favori reçoit une mise à jour, elle apparaît dans votre <a href="abonnes.html#applications">profil, section « Mes applications et mises à jour »</a>, et dans vos notifications. Vous touchez « Mettre à jour » : la nouvelle version s’installe par-dessus l’ancienne, sans jamais désinstaller ni réinstaller manuellement. Si vous aviez déjà l’application avant de venir sur le site, touchez « J’ai déjà cette application » sur sa carte pour recevoir aussi ses mises à jour. Dans <a href="parametres.html">Paramètres</a>, choisissez l’installation automatique ou la proposition avant installation. Aucune date de mise à jour n’est promise à l’avance.'},
 {k:['mot de passe oublie','oublie mon mot de passe','reinitialiser','reset','perdu mon mot de passe','changer de mot de passe','changer mon mot de passe','nouveau mot de passe'],
- a:'Depuis l\u2019<a href="abonnes.html">espace abonnés</a>, cliquez sur « Mot de passe oublié ? », saisissez votre adresse e-mail : vous recevrez un e-mail de confirmation, puis vous pourrez créer un nouveau mot de passe. Si vous êtes déjà connecté, le changement se fait dans <a href="parametres.html">Paramètres</a>, avec confirmation par e-mail avant validation. Pensez à vérifier vos courriers indésirables.'},
+ a:'Depuis l\u2019<a href="abonnes.html">espace abonnés</a>, cliquez sur « Mot de passe oublié ? », saisissez votre adresse e-mail : vous recevrez un e-mail de confirmation, puis vous pourrez créer un nouveau mot de passe. Si vous êtes déjà connecté, le changement se fait dans <a href="parametres.html">Paramètres</a> : saisissez votre mot de passe actuel, puis le nouveau. Pensez à vérifier vos courriers indésirables.'},
 {k:['creer un compte','inscription','s inscrire','ouvrir un compte','profil abonne','compte abonne'],
- a:'La création de compte se fait dans l\u2019<a href="abonnes.html">espace abonnés</a> : nom affiché, adresse e-mail et mot de passe, puis confirmation par e-mail. Votre profil vous permet de mettre des produits en favori avec l’étoile et d\u2019être informé de leur mise en ligne ou de leurs mises à jour.'},
+ a:'La création de compte se fait dans l\u2019<a href="abonnes.html">espace abonnés</a> : nom affiché, adresse e-mail et mot de passe, puis cliquez sur le lien de confirmation reçu par e-mail pour activer votre compte. Votre profil vous permet de mettre des produits en favori avec l’étoile et d\u2019être informé de leur mise en ligne ou de leurs mises à jour.'},
 {k:['mes heures','vernazza','elingueur','chef de manoeuvre','interimaire','accessud','adecco','manpower'],
  a:'Mes Heures est en <b>accès réservé</b> : il concerne uniquement les intérimaires élingueurs et chefs de manœuvre en mission chez Vernazza, via les agences Accessud, Adecco et Manpower. Il n\u2019y a pas d\u2019inscription publique. Si vous êtes concerné et rencontrez un problème d\u2019accès, écrivez à <a href="mailto:'+MAIL+'">'+MAIL+'</a> en précisant votre agence et votre métier.'},
 {k:['snack','jeu','jouer'],
@@ -382,9 +381,9 @@ var KB=[{k:['mise a jour','mises a jour','mettre a jour','nouvelle version','rei
 {k:['acheter','prix','telecharger','apk','installer','abonnement payant'],
  a:'Les produits en développement ne sont ni vendus ni téléchargeables, et aucun prix n\u2019est annoncé. Snack est jouable gratuitement dans le navigateur et Mes Heures est en accès réservé. Pour le reste, suivez les produits dans le <a href="catalogue.html">catalogue</a>.'},
 {k:['incident','bug','panne','maintenance','ne fonctionne pas','erreur','probleme technique','sav','assistance','aide technique','signaler','commentaire','retour','idee','suggestion','proposer','amelioration'],
- a:'Utilisez le formulaire privé <a href="support.html">Signaler / proposer</a> : choisissez Bug, Problème ou Idée de développement, le produit concerné, puis décrivez votre retour. Votre message est transmis directement au support, il n\u2019est pas publié et n\u2019est visible par aucun autre utilisateur. Pour un bug, ajoutez les étapes pour le reproduire et le message d\u2019erreur exact. Je ne peux pas vous promettre de délai de traitement.'},
+ a:'Utilisez le formulaire privé <a href="support.html">Signaler / proposer</a> : choisissez Bug, Problème ou Idée de développement, le produit concerné, puis décrivez votre retour. Connecté à votre compte, votre message est transmis directement au support ; sans compte, vous pouvez aussi l\u2019envoyer par e-mail pré-rempli. Dans les deux cas, il n\u2019est pas publié et n\u2019est visible par aucun autre utilisateur. Pour un bug, ajoutez les étapes pour le reproduire et le message d\u2019erreur exact. Je ne peux pas vous promettre de délai de traitement.'},
 {k:['favori','favoris','etoile','nouveaute','mise a jour','mise en ligne','informer','notification','suivre un produit','alerte','prevenir','prevenu'],
- a:'Touchez l’étoile « Favori » sur la carte d\u2019un produit dans le <a href="catalogue.html">catalogue</a> : vous serez prévenu de sa mise en ligne s\u2019il est en développement, ou de ses mises à jour s\u2019il est déjà disponible ou en accès réservé, sans date promise. Retrouvez vos favoris dans votre <a href="abonnes.html#favoris">espace abonnés</a> et réglez les notifications dans <a href="parametres.html">Paramètres</a>. En démonstration, les favoris sont enregistrés sur cet appareil ; les notifications par e-mail arriveront avec le compte Supabase.'},
+ a:'Touchez l’étoile « Favori » sur la carte d\u2019un produit dans le <a href="catalogue.html">catalogue</a> : vous serez prévenu de sa mise en ligne s\u2019il est en développement, ou de ses mises à jour s\u2019il est déjà disponible ou en accès réservé, sans date promise. Retrouvez vos favoris dans votre <a href="abonnes.html#favoris">espace abonnés</a> et réglez les notifications dans <a href="parametres.html">Paramètres</a>. Connecté à votre compte, vos favoris sont enregistrés sur votre compte et retrouvés sur vos appareils ; sans compte, ils restent sur cet appareil. Les mises en ligne et mises à jour de vos favoris et de vos applications téléchargées apparaissent dans votre profil et vos notifications sur le site.'},
 {k:['securite','donnees','confidentialite','rgpd','supprimer mon compte','suppression de compte','mes donnees'],
  a:'Vos données de compte servent uniquement au fonctionnement du service : mots de passe hachés (jamais stockés en clair), données isolées par utilisateur, aucun partage commercial. Le détail est dans la page <a href="confidentialite.html">Confidentialité</a>. La suppression de compte se demande depuis les <a href="parametres.html">Paramètres</a> ou par e-mail à <a href="mailto:'+MAIL+'">'+MAIL+'</a>.'},
 {k:['rendement','investissement','trading','conseil financier','gagner de l argent'],
@@ -420,108 +419,77 @@ form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)retu
 (function(){
 var btn=document.getElementById('changePwdBtn'),box=document.getElementById('changePwdBox');
 if(!btn||!box)return;
-btn.onclick=function(){box.style.display=box.style.display==='none'?'':'none';if(box.style.display!=='')document.getElementById('chgPwd').focus()};
-var form=document.getElementById('changePwdForm'),confirmBtn=document.getElementById('confirmPwdBtn');
-form.onsubmit=function(e){e.preventDefault();
- var err=document.getElementById('errChgPwd'),v=document.getElementById('chgPwd').value;
- if(v.length<10||!/[a-z]/.test(v)||!/[A-Z]/.test(v)||!/\d/.test(v)){err.textContent='Mot de passe trop faible : 10 caractères minimum, avec majuscule, minuscule et chiffre.';return}
- if(document.getElementById('chgPwd2').value!==v){err.textContent='Les mots de passe ne correspondent pas.';return}
- err.textContent='';
- document.getElementById('okChgPwd').textContent='Un e-mail de confirmation vous a été envoyé : le nouveau mot de passe ne prendra effet qu\u2019après confirmation par e-mail. (Démonstration : aucun e-mail n\u2019est réellement envoyé.)';
- confirmBtn.style.display=''};
-confirmBtn.onclick=function(){confirmBtn.style.display='none';
- document.getElementById('okChgPwd').textContent='Démonstration : confirmation simulée, aucun mot de passe n\u2019a été modifié. En réel, Supabase Auth validera le changement uniquement après le clic dans l\u2019e-mail de confirmation.'};
+btn.onclick=function(){box.style.display=box.style.display==='none'?'':'none';if(box.style.display!=='')document.getElementById('curPwd').focus()};
 })();
 </script>
-<script id="wv-updates-script">
-(function(){
-var META={
- 'mes-heures':{name:'Mes Heures',status:'Accès réservé',latest:'23.0',previous:'22.0',notes:['Version 23.0 (démo) : améliorations et correctifs.','Version 22.0 (démo) : version précédente.']},
- 'snack':{name:'Snack',status:'Disponible',latest:'1.1.0',previous:'1.0.0',notes:['Version 1.1.0 (démo) : améliorations et correctifs.','Version 1.0.0 (démo) : première version.']},
- 'valkyria':{name:"VALKYR'IA",status:'En développement'},
- 'pc-doctor':{name:'PC Doctor',status:'En développement'},
- 'atelier-business':{name:'Atelier Business',status:'En développement'},
- 'boursikarre':{name:'Boursikarré Auto Trader',status:'En développement'},
- 'cryptobot':{name:'Cryptobot Auto Trader',status:'En développement'},
- 'mon-chauffeur':{name:'Mon Chauffeur',status:'En développement'}
+<script type="module" src="assets/wv-supabase.js"></script>
+<script type="module">
+import { state, ready, signIn, updatePassword, updateProfile, toast } from './assets/wv-supabase.js';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const PREF_MAP = { news: 'pref_news', updates: 'pref_updates', favLaunch: 'pref_fav_launch',
+  favUpdates: 'pref_fav_updates', dev: 'pref_dev', marketing: 'pref_marketing' };
+const pwdOk = v => v.length >= 10 && /[a-z]/.test(v) && /[A-Z]/.test(v) && /\d/.test(v);
+
+function paint() {
+  const user = state.user, profile = state.profile;
+  const invite = $('#wvLoginInvite');
+  if (invite) invite.style.display = user ? 'none' : '';
+  const controls = $$('#profileForm input, #profileForm button, [data-pref], input[name="wvUpdatePref"], #changePwdBtn, #changePwdForm input, #changePwdForm button');
+  controls.forEach(c => { c.disabled = !user; });
+  if (!user) return;
+  if ($('#setName')) $('#setName').value = (profile && profile.display_name) || '';
+  if ($('#setEmail')) $('#setEmail').value = user.email || '';
+  $$('[data-pref]').forEach(sw => {
+    const col = PREF_MAP[sw.dataset.pref];
+    if (profile && col in profile) sw.checked = !!profile[col];
+    sw.onchange = async () => {
+      try {
+        await updateProfile({ [sw.dataset.pref]: sw.checked });
+        try {
+          const prefs = JSON.parse(localStorage.getItem('wv-prefs') || '{}');
+          prefs[sw.dataset.pref] = sw.checked;
+          localStorage.setItem('wv-prefs', JSON.stringify(prefs));
+        } catch (e) { /* cache local optionnel */ }
+        $('#prefOk').textContent = 'Préférences enregistrées sur votre compte.';
+      } catch (err) { sw.checked = !sw.checked; toast(err.message); }
+    };
+  });
+}
+document.addEventListener('wv-auth', paint);
+ready.then(paint);
+
+const pf = $('#profileForm');
+if (pf) pf.onsubmit = async e => {
+  e.preventDefault();
+  if (!state.user) { toast('Connectez-vous pour enregistrer votre profil.'); return; }
+  try {
+    await updateProfile({ display_name: $('#setName').value });
+    $('#prefOk').textContent = 'Profil enregistré sur votre compte.';
+    toast('Profil enregistré.');
+  } catch (err) { toast(err.message); }
 };
-function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function favorites(){var f=read('wv-favorites',[]);return Array.isArray(f)?f:[]}
-function installed(){var i=read('wv-installed',{});return i&&typeof i==='object'?i:{}}
-function releases(){var r=read('wv-releases',{});return r&&typeof r==='object'?r:{}}
-function latest(id){var r=releases()[id];return (r&&r.version)||META[id].latest||null}
-function notes(id){var r=releases()[id];var n=META[id].notes?META[id].notes.slice():[];if(r&&r.notes)n.unshift('Version '+r.version+' : '+r.notes);return n}
-function cmp(a,b){if(!a||!b)return 0;var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
-function toast(msg){var t=document.querySelector('.wv-toast');if(!t){t=document.createElement('div');t.className='wv-toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},4200)}
-function markInstalled(id,version,source){var i=installed();i[id]={version:version,at:new Date().toISOString(),source:source};write('wv-installed',i);renderAll()}
-function concerned(){var s={};favorites().forEach(function(id){if(META[id])s[id]=1});Object.keys(installed()).forEach(function(id){if(META[id])s[id]=1});return Object.keys(s)}
-function updateState(id){var inst=installed()[id],lat=latest(id);if(!lat)return{kind:'dev'};if(!inst)return{kind:'not-installed',latest:lat};if(cmp(inst.version,lat)<0)return{kind:'update',installed:inst.version,latest:lat};return{kind:'current',installed:inst.version,latest:lat}}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function renderApps(){
- var el=document.getElementById('appsUpdatesList');if(!el)return;
- var ids=concerned();
- if(!ids.length){el.innerHTML='<p class="wv-upd-meta">Aucune application pour le moment. Ajoutez un produit en favori (★) ou indiquez « J’ai déjà cette application » sur sa carte : ses mises à jour apparaîtront ici, dans votre profil.</p>';return}
- el.innerHTML=ids.map(function(id){
-  var m=META[id],st=updateState(id),isFav=favorites().indexOf(id)>=0,isInst=!!installed()[id];
-  var badge,meta,actions='';
-  if(st.kind==='dev'){badge='<span class="wv-upd-badge ok">En développement</span>';meta='Mise en ligne annoncée ici dès qu’elle aura lieu. Aucune date n’est promise.'}
-  else if(st.kind==='update'){badge='<span class="wv-upd-badge">Mise à jour disponible</span>';meta='Version installée : '+esc(st.installed)+' · Dernière version : '+esc(st.latest)+' (démonstration). La mise à jour s’installe par-dessus l’ancienne version : aucune désinstallation, aucune réinstallation manuelle.';actions='<button class="btn small wv-do-update" type="button" data-app="'+id+'">Mettre à jour vers '+esc(st.latest)+'</button>'}
-  else if(st.kind==='current'){badge='<span class="wv-upd-badge ok">À jour</span>';meta='Version installée : '+esc(st.installed)+' · Dernière version : '+esc(st.latest)+' (démonstration).'}
-  else{badge='<span class="wv-upd-badge ok">'+esc(m.status)+'</span>';meta='Dernière version : '+esc(st.latest)+' (démonstration). Ouvrez ou téléchargez l’application, ou indiquez que vous l’avez déjà, pour recevoir ses mises à jour ici.';actions='<button class="wv-have-btn" type="button" data-have="'+id+'">J’ai déjà cette application</button>'}
-  var hist=notes(id).length?'<details class="wv-upd-history"><summary>Historique des nouveautés</summary><ul>'+notes(id).map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></details>':'';
-  return '<article class="wv-upd-row"><h3>'+esc(m.name)+' '+badge+'</h3><p class="wv-upd-meta">'+esc(m.status)+(isFav?' · ★ Favori':'')+(isInst?' · Installée':'')+'<br>'+meta+'</p>'+hist+(actions?'<div class="wv-upd-actions">'+actions+'</div>':'')+'</article>';
- }).join('');
- el.querySelectorAll('.wv-do-update').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-app');markInstalled(id,latest(id),'update');toast(META[id].name+' mis à jour vers la version '+latest(id)+' (démonstration). Aucune réinstallation nécessaire.')})});
- el.querySelectorAll('[data-have]').forEach(function(b){b.addEventListener('click',function(){haveApp(b.getAttribute('data-have'))})});
-}
-function haveApp(id){markInstalled(id,META[id].previous||latest(id),'already-installed');toast(META[id].name+' ajouté à vos applications. Ses mises à jour vous seront proposées dans votre profil, sans réinstallation.')}
-function renderNotif(){
- var menu=document.getElementById('notifMenu');if(!menu)return;
- var ids=concerned(),items=[];
- ids.forEach(function(id){var st=updateState(id);
-  if(st.kind==='update')items.push('<a class="item" href="abonnes.html#applications"><b>'+esc(META[id].name)+' — mise à jour disponible</b><span>Version '+esc(st.latest)+' prête à installer, sans réinstallation.</span></a>');
-  else if(st.kind==='dev')items.push('<div class="item"><b>'+esc(META[id].name)+'</b><span>En développement : sa mise en ligne vous sera annoncée ici. Aucune date promise.</span></div>');
-  else if(st.kind==='current')items.push('<div class="item"><b>'+esc(META[id].name)+'</b><span>À jour (version '+esc(st.latest)+').</span></div>');
- });
- menu.innerHTML='<div class="menu-head"><b>Mes mises à jour</b><span>Uniquement vos applications téléchargées et vos favoris</span></div>'+(items.length?items.join(''):'<div class="item"><b>Aucune notification</b><span>Ajoutez un favori ou une application déjà installée pour suivre ses mises à jour ici.</span></div>');
-}
-function renderCards(){
- document.querySelectorAll('[data-favorite="snack"],[data-favorite="mes-heures"]').forEach(function(btn){
-  var id=btn.getAttribute('data-favorite'),card=btn.closest('article')||btn.parentElement;
-  if(!card||card.querySelector('[data-have="'+id+'"]'))return;
-  var b=document.createElement('button');b.className='wv-have-btn';b.type='button';b.setAttribute('data-have',id);
-  var inst=installed()[id];
-  b.textContent=inst?'✓ Application installée (v'+inst.version+') — mises à jour dans mon profil':'J’ai déjà cette application';
-  if(inst)b.disabled=true;
-  b.addEventListener('click',function(){haveApp(id)});
-  var anchor=card.querySelector('.support-card-link')||card.querySelector('.foot');
-  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b,anchor);else card.appendChild(b);
- });
- document.querySelectorAll('a[href*="thunderous-crisp-c6a8fa.netlify.app"],a[href*="mesheures.willnvest.fr"]').forEach(function(a){
-  if(a.dataset.wvInstall)return;a.dataset.wvInstall='1';
-  var id=a.href.indexOf('mesheures')>=0?'mes-heures':'snack';
-  a.addEventListener('click',function(){if(!installed()[id])markInstalled(id,latest(id),'site')});
- });
-}
-function renderPref(){
- var pref=localStorage.getItem('wv-update-pref')||'ask';
- document.querySelectorAll('input[name="wvUpdatePref"]').forEach(function(r){r.checked=(r.value===pref);if(!r.dataset.wvBound){r.dataset.wvBound='1';r.addEventListener('change',function(){localStorage.setItem('wv-update-pref',r.value);toast(r.value==='auto'?'Mises à jour automatiques activées (démonstration).':'Les mises à jour vous seront proposées avant installation.')})}});
-}
-function bindDev(){
- var form=document.getElementById('wvPublishUpdate');if(!form||form.dataset.wvBound)return;form.dataset.wvBound='1';
- form.addEventListener('submit',function(e){e.preventDefault();
-  var id=form.querySelector('[name=produit]').value,ver=form.querySelector('[name=version]').value.trim(),notesTxt=form.querySelector('[name=notes]').value.trim();
-  if(!ver||!notesTxt)return;
-  var r=releases();r[id]={version:ver,notes:notesTxt,at:new Date().toISOString()};write('wv-releases',r);
-  var out=document.getElementById('wvPublishResult');
-  if(out)out.innerHTML='<b>Publication simulée (démo) :</b> '+esc(META[id].name)+' version '+esc(ver)+' diffusée aux téléphones qui l’ont installée et aux favoris. En réel, le registre Supabase notifiera chaque installation et l’application proposera/installera la mise à jour par-dessus l’ancienne version.';
-  renderAll();
- });
-}
-function renderAll(){renderApps();renderNotif();renderCards();renderPref();bindDev()}
-document.addEventListener('DOMContentLoaded',renderAll);
-window.addEventListener('storage',renderAll);
-if(document.readyState!=='loading')renderAll();
-})();
-</script></body></html>
+
+const cpf = $('#changePwdForm');
+if (cpf) cpf.onsubmit = async e => {
+  e.preventDefault();
+  $('#errChgPwd').textContent = ''; $('#okChgPwd').textContent = '';
+  if (!state.user) { $('#errChgPwd').textContent = 'Connectez-vous pour changer votre mot de passe.'; return; }
+  const cur = $('#curPwd').value, next = $('#chgPwd').value, next2 = $('#chgPwd2').value;
+  if (!cur) { $('#errChgPwd').textContent = 'Saisissez votre mot de passe actuel.'; return; }
+  if (!pwdOk(next)) { $('#errChgPwd').textContent = 'Mot de passe : 10 caractères minimum, avec majuscule, minuscule et chiffre.'; return; }
+  if (next !== next2) { $('#errChgPwd').textContent = 'Les mots de passe ne correspondent pas.'; return; }
+  const btn = cpf.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+  try {
+    await signIn({ email: state.user.email, password: cur });
+    await updatePassword(next);
+    $('#okChgPwd').textContent = 'Votre mot de passe a été changé.';
+    cpf.reset();
+  } catch (err) {
+    $('#errChgPwd').textContent = err.message.includes('incorrect')
+      ? 'Mot de passe actuel incorrect.' : err.message;
+  }
+  if (btn) btn.disabled = false;
+};
+</script>
+</body></html>
