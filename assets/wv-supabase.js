@@ -503,7 +503,7 @@ function paintCards() {
       } catch (err) { toast(err.message); }
     };
   });
-  $$('a[href*="thunderous-crisp-c6a8fa.netlify.app"],a[href*="mesheures.willnvest.fr"]').forEach(a => {
+  $$('a[href*="snack.willnvest.fr"],a[href*="mesheures.willnvest.fr"]').forEach(a => {
     if (a.dataset.wvInstall) return;
     a.dataset.wvInstall = '1';
     const id = a.href.includes('mesheures') ? 'mes-heures' : 'snack';
