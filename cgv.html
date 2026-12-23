@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/webp" href="assets/logo.webp">
+<title>Conditions d'utilisation — WILL'N VEST</title><meta name="description" content="Conditions d’utilisation du site willnvest.fr."><style>
+:root{--bg:#070708;--side:#0c0b0d;--panel:#141114;--panel2:#1a1519;--line:rgba(240,192,64,.16);--text:#f7f1e5;--muted:#c4b29c;--gold:#f0c040;--gold2:#ffe08a;--ruby:#e0115f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:radial-gradient(900px 480px at 90% -10%,rgba(240,192,64,.12),transparent 60%),radial-gradient(700px 460px at -10% 40%,rgba(224,17,95,.07),transparent 60%),var(--bg);line-height:1.6}
+a{color:inherit}
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:264px;background:linear-gradient(180deg,#100e11,var(--side));border-right:1px solid var(--line);padding:26px 18px;overflow-y:auto;z-index:60;transition:transform .3s ease}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;padding:2px 8px 22px;border-bottom:1px solid var(--line)}
+.logo-mark{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1d1403;background:linear-gradient(150deg,var(--gold2),var(--gold) 60%,#b8860b);box-shadow:0 10px 24px rgba(240,192,64,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.logo-img{width:58px;height:auto;border-radius:10px;flex:none}
+.logo b{letter-spacing:.13em;font-size:1rem}.logo b span{color:var(--gold)}
+.logo small{display:block;color:var(--muted);letter-spacing:.05em;font-size:.72rem}
+.nav-sec{margin:24px 8px 8px;font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#8f7f68}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:2px 0;border-radius:11px;color:var(--muted);text-decoration:none;font-size:.95rem;border:1px solid transparent;transition:all .2s}
+.nav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav a.active{color:var(--gold2);background:linear-gradient(90deg,rgba(240,192,64,.16),rgba(240,192,64,.04));border-color:rgba(240,192,64,.35);box-shadow:inset 0 1px 0 rgba(255,224,138,.15)}
+.nav .count{margin-left:auto;font-size:.72rem;font-weight:700;color:#1d1403;background:var(--gold);border-radius:999px;padding:1px 8px}
+.side-foot{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(240,192,64,.08),transparent);font-size:.85rem;color:var(--muted)}
+.side-foot b{color:var(--text)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55}
+/* ---------- Main / topbar ---------- */
+.main{margin-left:264px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:16px 32px;background:rgba(9,8,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:1.1rem}
+.search{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.search svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);padding:12px 0;font-size:.95rem}
+.search input::placeholder{color:#8f7f68}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:14px;position:relative}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--ruby);box-shadow:0 0 8px var(--ruby)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;border:0;cursor:pointer;font-weight:700;font-size:.92rem;text-decoration:none;color:#1d1403;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c9971c);box-shadow:0 10px 24px rgba(240,192,64,.24),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--text);border:1px solid rgba(240,192,64,.4);box-shadow:none}
+.btn.small{padding:9px 16px;font-size:.86rem}
+.avatar{width:42px;height:42px;border-radius:50%;border:2px solid rgba(240,192,64,.55);background:radial-gradient(circle at 35% 30%,#3a2c33,#171114);color:var(--gold2);font-weight:800;cursor:pointer}
+.menu{position:absolute;top:56px;right:0;width:270px;background:#171319;border:1px solid var(--line);border-radius:16px;box-shadow:0 28px 56px rgba(0,0,0,.65);padding:10px;display:none;z-index:70}
+.menu.open{display:block}
+.menu a,.menu button{display:flex;width:100%;padding:11px 12px;border-radius:10px;color:var(--muted);text-decoration:none;background:none;border:0;font-size:.93rem;cursor:pointer;text-align:left}
+.menu a:hover,.menu button:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.menu .menu-head{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.menu .menu-head b{display:block}.menu .menu-head span{color:var(--muted);font-size:.85rem}
+.notif{right:64px;width:320px}
+.notif .item{padding:12px;border-radius:12px;background:rgba(255,255,255,.03);margin-bottom:8px}
+.notif .item b{display:block;font-size:.92rem}.notif .item span{color:var(--muted);font-size:.85rem}
+/* ---------- Content ---------- */
+.content{padding:34px 32px 70px;max-width:1240px;width:100%;margin:0 auto;flex:1}
+.crumb{color:#8f7f68;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15;margin:0 0 12px}
+h1 .hl{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.08rem;max-width:720px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.55rem;margin:48px 0 6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-radius:22px;overflow:hidden;border:1px solid rgba(240,192,64,.32);background:linear-gradient(145deg,#211a1e,#100d10 60%);box-shadow:0 30px 64px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,224,138,.2)}
+.hero-txt{padding:44px}
+.hero-img{min-height:320px;background-size:cover;background-position:center;position:relative}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100d10,transparent 45%)}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700;margin:0 0 16px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:var(--gold2);background:rgba(240,192,64,.12);border:1px solid rgba(240,192,64,.4)}
+.badge.ruby{color:#ffb3cd;background:rgba(224,17,95,.12);border-color:rgba(224,17,95,.45)}
+.badge.grey{color:var(--muted);background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cat{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;min-height:170px;display:flex;align-items:flex-end;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(5,4,6,.92))}
+.cat div{position:relative;z-index:1;padding:20px}
+.cat b{font-size:1.12rem;display:block}.cat span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{border-radius:18px;overflow:hidden;background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);border:1px solid var(--line);box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,224,138,.12);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(240,192,64,.45)}
+.card .thumb{height:170px;background-size:cover;background-position:center;position:relative}
+.card .thumb .badge{position:absolute;top:14px;left:14px;background:rgba(8,7,9,.78);backdrop-filter:blur(6px)}
+.card .thumb.placeholder{display:flex;align-items:center;justify-content:center;background:radial-gradient(320px 170px at 50% 0%,rgba(240,192,64,.18),transparent),linear-gradient(150deg,#241b20,#120e11)}
+.card .thumb.placeholder b{font-family:Georgia,serif;font-size:2.6rem;color:rgba(240,192,64,.55)}
+.card .body{padding:22px;display:flex;flex-direction:column;flex:1}
+.card .cat-name{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#8f7f68;font-weight:700;margin:0 0 6px}
+.card h3{margin:0 0 8px;font-size:1.22rem}
+.card p{color:var(--muted);margin:0 0 18px;font-size:.95rem;flex:1}
+.card .foot{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.follow{margin-left:auto;background:none;border:1px solid rgba(240,192,64,.4);color:var(--gold2);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:.86rem}
+.follow.on{background:rgba(240,192,64,.16)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 24px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;font-weight:600;font-size:.9rem}
+.chip.active{color:#1d1403;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,224,138,.12);padding:28px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:20px}
+.kpi{padding:24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));box-shadow:0 18px 38px rgba(0,0,0,.45)}
+.kpi span{color:var(--muted);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.kpi b{display:block;font-size:2rem;margin:6px 0 2px;color:var(--gold2)}
+.kpi small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;margin:14px 0;color:var(--muted);font-size:.92rem}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#b8860b,var(--gold2))}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:#8f7f68;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+td{color:var(--muted)}td:first-child{color:var(--text)}
+form label{display:block;font-size:.88rem;color:var(--muted);margin:16px 0 6px}
+form input,form select,form textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font-size:.96rem;outline:0}
+form input:focus,form textarea:focus{border-color:rgba(240,192,64,.6)}
+.err{color:#ff9dbd;font-size:.85rem;min-height:1.2em;margin-top:6px}
+.ok{color:var(--gold2);font-size:.92rem;margin-top:12px}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-weight:700;cursor:pointer}
+.tabs button.active{color:#1d1403;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.switch-row p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.switch{position:relative;width:52px;height:29px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.1);transition:.25s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#d8cbb6;transition:.25s}
+.switch input:checked+i{background:linear-gradient(90deg,#b8860b,var(--gold))}
+.switch input:checked+i::after{transform:translateX(23px);background:#1d1403}
+.news .item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.news .date{flex:none;width:86px;color:var(--gold);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.news b{display:block}.news span{color:var(--muted);font-size:.92rem}
+.profile-head{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.profile-head .avatar{width:64px;height:64px;font-size:1.3rem;cursor:default}
+footer{border-top:1px solid var(--line);padding:26px 32px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--gold2);text-decoration:none;margin-left:18px}
+.bottom-nav{display:none}
+@media(max-width:980px){
+ .sidebar{transform:translateX(-100%);box-shadow:30px 0 60px rgba(0,0,0,.6)}
+ .sidebar.open{transform:none}.overlay.open{display:block}
+ .main{margin-left:0}.burger{display:block}
+ .hero{grid-template-columns:1fr}.hero-img{min-height:220px;order:-1}
+ .hero-img::after{background:linear-gradient(0deg,#100d10,transparent 55%)}
+ .cols{grid-template-columns:1fr}
+ .content{padding:26px 18px 110px}.topbar{padding:14px 18px}
+ .btn.create{display:none}
+ .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(12,11,13,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+ .bottom-nav a{flex:1;text-align:center;color:var(--muted);text-decoration:none;font-size:.68rem;padding:6px 2px;border-radius:10px}
+ .bottom-nav a svg{display:block;margin:0 auto 3px;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .bottom-nav a.active{color:var(--gold2)}
+}
+
+/* --- Produits en développement : nom seul --- */
+.dev-card{display:flex;flex-direction:column;justify-content:center;min-height:150px}
+.dev-card .body{padding:24px}
+.dev-card h3{margin:0 0 16px}
+.dev-card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* --- Parcours mot de passe --- */
+.link-btn{background:none;border:0;padding:0;color:var(--gold2);font:inherit;font-size:.92rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--gold)}
+.pwd-box{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.pwd-box h3{margin:0 0 8px;font-size:1.1rem}
+.pwd-rules{color:var(--muted);font-size:.88rem;margin:8px 0 0;padding-left:18px;line-height:1.6}
+.strength{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+.strength i{display:block;height:100%;width:0;background:var(--ruby);border-radius:99px;transition:width .25s,background .25s}
+.strength-label{color:var(--muted);font-size:.85rem;margin-top:6px}
+/* --- Chatbot SAV --- */
+.wv-help-btn{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.wv-help-btn svg{width:20px;height:20px;fill:none;stroke:#1a1206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wv-help-btn:hover{filter:brightness(1.07)}
+.wv-chat{position:fixed;right:20px;bottom:86px;z-index:121;width:min(390px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.wv-chat.open{display:flex}
+.wv-chat-head{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.wv-chat-head b{display:block;font-size:1.02rem}
+.wv-chat-head span{color:var(--muted);font-size:.84rem;line-height:1.45;display:block;margin-top:3px}
+.wv-chat-close{float:right;background:none;border:0;color:var(--muted);font-size:1.25rem;cursor:pointer;line-height:1;padding:2px 4px}
+.wv-chat-close:hover{color:var(--text)}
+.wv-msgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1}
+.wv-msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:.93rem}
+.wv-msg.bot{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.wv-msg.user{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border-bottom-right-radius:5px;align-self:flex-end;font-weight:600}
+.wv-msg a{color:var(--gold2);font-weight:700}
+.wv-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.wv-chip{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:7px 12px;font:inherit;font-size:.84rem;cursor:pointer}
+.wv-chip:hover{border-color:var(--gold);color:var(--gold2)}
+.wv-chat-form{display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--line)}
+.wv-chat-form input{flex:1;margin:0}
+.wv-chat-form button{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border:0;border-radius:12px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:820px){.wv-help-btn{bottom:92px;right:14px;padding:12px 17px}.wv-chat{bottom:158px;right:14px}}
+
+@media(max-width:980px){
+ .wv-help-btn{bottom:calc(92px + env(safe-area-inset-bottom));right:16px;padding:11px 17px}
+ .wv-chat{bottom:calc(156px + env(safe-area-inset-bottom));right:16px;max-height:min(560px,calc(100dvh - 190px))}
+}
+
+/* --- Favoris produits --- */
+.fav-btn{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid rgba(240,192,64,.65);background:rgba(8,7,9,.82);backdrop-filter:blur(7px);color:#fff3cf;font:inherit;font-size:.86rem;font-weight:750;line-height:1;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.42);transition:transform .18s,background .18s,color .18s,border-color .18s}
+.fav-btn svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold2);stroke-width:1.9;stroke-linejoin:round}
+.fav-btn:hover{transform:translateY(-1px);border-color:var(--gold2)}
+.fav-btn:focus-visible{outline:3px solid rgba(240,192,64,.45);outline-offset:2px}
+.fav-btn.on{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;color:#1d1403}
+.fav-btn.on svg{fill:#1d1403;stroke:#1d1403}
+.fav-hint{margin-left:auto;text-align:right;color:var(--muted);font-size:.82rem;line-height:1.35}
+.fav-hint:only-child{margin-left:0;text-align:left}
+.wv-toast{position:fixed;left:50%;bottom:24px;z-index:130;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:14px 18px;border-radius:14px;border:1px solid rgba(240,192,64,.5);background:rgba(18,15,10,.96);color:#fff3cf;box-shadow:0 22px 50px rgba(0,0,0,.58);font-size:.94rem;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s,transform .22s}
+.wv-toast.show{opacity:1;transform:translate(-50%,0)}
+.fav-note{margin:12px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+.fav-remove{margin-left:auto;flex:none}
+@media(max-width:640px){
+ .card .thumb .badge{max-width:calc(100% - 132px);font-size:.62rem;padding:5px 9px;letter-spacing:.09em}
+ .fav-btn{top:10px;right:10px;padding:10px 12px;font-size:.82rem}
+ .wv-toast{bottom:calc(158px + env(safe-area-inset-bottom))}
+ .card .foot{flex-wrap:wrap}
+ .fav-hint{text-align:left;margin-left:0}
+}
+
+/* --- Retours privés au support --- */
+.support-private{border:1px solid rgba(240,192,64,.55);background:rgba(240,192,64,.09);color:#fff3cf;border-radius:14px;padding:15px 18px;margin:24px 0 16px;line-height:1.55}
+.support-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:22px;align-items:start;margin-top:24px}
+.support-form-panel form label{display:block;font-size:.9rem;color:var(--muted);margin:17px 0 7px}
+.support-form-panel form input,.support-form-panel form select,.support-form-panel form textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font:inherit;font-size:.96rem;outline:0}
+.support-form-panel form select option{background:#17131a;color:var(--text)}
+.support-form-panel form input:focus,.support-form-panel form select:focus,.support-form-panel form textarea:focus{border-color:rgba(240,192,64,.65);box-shadow:0 0 0 3px rgba(240,192,64,.12)}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.support-help{color:var(--muted);font-size:.88rem;line-height:1.55}
+.support-consent{display:flex!important;gap:11px;align-items:flex-start;color:var(--text)!important;line-height:1.5;cursor:pointer}
+.support-consent input{width:20px!important;height:20px;flex:none;margin-top:2px;accent-color:var(--gold)}
+.support-submit{margin-top:20px}
+.support-errors{border:1px solid rgba(224,17,95,.55);background:rgba(224,17,95,.1);color:#ffd3e2;border-radius:12px;padding:13px 15px;line-height:1.5}
+.support-confirmation{border-top:1px solid var(--line);margin-top:8px;padding-top:24px}
+.support-summary{display:grid;gap:12px;margin:20px 0}
+.support-summary>div{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(255,255,255,.025)}
+.support-summary dt{color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.support-summary dd{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.support-actions{display:flex;flex-wrap:wrap;gap:12px}
+.support-aside{color:var(--muted);line-height:1.65}
+.support-aside li{margin:9px 0}
+.support-card-link{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.support-card-link a{display:inline-flex;align-items:center;min-height:40px;color:var(--gold2);font-size:.88rem;font-weight:700;text-decoration:none}
+.support-card-link a:hover{text-decoration:underline;text-underline-offset:3px}
+.support-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+@media(max-width:900px){.support-layout{grid-template-columns:1fr}.support-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.support-grid{grid-template-columns:1fr}.support-submit,.support-actions .btn{width:100%;justify-content:center}.support-kpis{grid-template-columns:1fr 1fr}}
+</style><style id="wv-updates-style">
+.wv-upd-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#171106;font-size:.78rem;font-weight:800}
+.wv-upd-badge.ok{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.wv-upd-row{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel2,#1a1519)}
+.wv-upd-row h3{margin:0 0 6px}.wv-upd-meta{color:var(--muted);font-size:.92rem;line-height:1.55}
+.wv-upd-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.wv-upd-history{margin-top:10px;color:var(--muted);font-size:.9rem}.wv-upd-history summary{cursor:pointer;color:var(--gold2)}
+.wv-have-btn{margin-top:8px;background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:.85rem}
+.wv-have-btn[disabled]{opacity:.65;cursor:default}
+.wv-radio-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.wv-radio-row input{margin-top:4px;accent-color:var(--gold)}
+</style></head>
+<body>
+<aside class="sidebar" id="sidebar">
+<a class="logo" href="index.html"><img class="logo-img" src="assets/logo.webp" alt="Logo Will'nvest"><span><b>WILL<span>'N</span> VEST</b><small>Marketplace de produits</small></span></a>
+<nav class="nav"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="catalogue.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Catalogue</a><p class="nav-sec">Univers</p><a href="ia.html"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Intelligence artificielle</a><a href="trading.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M2 20h20"/></svg>Trading</a><a href="applications.html"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg>Applications</a><a href="jeux.html"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18" cy="14" r=".6"/></svg>Jeux</a><p class="nav-sec">Mon espace</p><a href="abonnes.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profil abonnés<span class="count" id="followCount" title="Nombre de favoris">0</span></a><p class="nav-sec">Réglages</p><a href="parametres.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Paramètres</a><a href="contact.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Contact</a><a href="support.html"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M12 8v5M12 16.5h.01"/></svg>Signaler / proposer</a><a href="mentions-legales.html"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Mentions légales</a><a href="confidentialite.html"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>Confidentialité</a></nav>
+<div class="side-foot"><b>État réel des produits</b><br>Chaque fiche indique son statut exact : disponible, accès réservé ou en développement. Aucune date n'est promise sans certitude.</div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<div class="main">
+<header class="topbar">
+<button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" type="search" placeholder="Rechercher un produit, un univers…" aria-label="Rechercher"></div>
+<div class="top-actions">
+<button class="icon-btn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<a class="btn create" href="abonnes.html">Créer un compte</a>
+<button class="avatar" id="avatarBtn" aria-label="Menu profil">W</button>
+<div class="menu notif" id="notifMenu">
+<div class="menu-head"><b>Nouveautés</b><span>Les dernières informations produits</span></div>
+<div class="item"><b>Mes Heures</b><span>Accès réservé aux intérimaires Vernazza concernés.</span></div>
+<div class="item"><b>Snack</b><span>Disponible et jouable dès maintenant.</span></div>
+<div class="item"><b>Produits en développement</b><span>Aucune information publiée à ce stade.</span></div>
+</div>
+<div class="menu" id="profileMenu">
+<div class="menu-head"><b>Mon espace</b><span>Profil, favoris et réglages</span></div>
+<a href="abonnes.html">Mon profil</a>
+<a href="abonnes.html#favoris">Mes favoris</a>
+<a href="parametres.html">Paramètres</a>
+<a href="support.html">Signaler un bug / une idée</a>
+
+<a href="abonnes.html#connexion">Se connecter</a>
+</div>
+</div>
+</header>
+<main class="content">
+<p class="crumb">Réglages · Conditions d’utilisation</p>
+<h1>Conditions d’utilisation</h1>
+<div class="panel" style="margin-top:26px">
+<p><b>Objet du site</b><br><span style="color:var(--muted)">Le site willnvest.fr présente les applications et les jeux développés sous le nom WILL'N VEST, et permet, selon les fiches produits, d'y jouer dans le navigateur ou de les télécharger. Le jeu Snack, par exemple, est jouable gratuitement et directement dans le navigateur, sur mobile comme sur ordinateur.</span></p>
+<p><b>Éditeur</b><br><span style="color:var(--muted)">Le site est édité par WILL'N VEST, entreprise individuelle établie à Marseille (France). Les informations complètes de l'éditeur figurent sur la page <a href="mentions-legales.html" style="color:var(--gold2)">Mentions légales</a>.</span></p>
+<p><b>Accès au site et gratuité</b><br><span style="color:var(--muted)">L'accès au site est libre et gratuit, hors coûts de connexion à internet qui restent à la charge de l'utilisateur. Les applications et jeux présentés sont gratuits ou en cours de développement, selon le statut indiqué sur leur fiche. WILL'N VEST peut faire évoluer, suspendre ou interrompre tout ou partie du site, notamment pour maintenance, sans préavis.</span></p>
+<p><b>Comptes utilisateurs</b><br><span style="color:var(--muted)">Certaines fonctionnalités (favoris, notifications, espace abonnés) nécessitent la création d'un compte gratuit avec une adresse e-mail valide et un mot de passe. L'utilisateur est responsable de la confidentialité de son mot de passe et des actions réalisées depuis son compte. Il s'engage à fournir des informations exactes et à ne pas usurper l'identité d'un tiers. La suppression du compte peut être demandée à tout moment, comme indiqué dans la page <a href="confidentialite.html" style="color:var(--gold2)">Confidentialité</a>.</span></p>
+<p><b>Produits présentés</b><br><span style="color:var(--muted)">Le statut de chaque produit (disponible, accès réservé, en développement) est indiqué sur sa fiche, et seul ce statut fait foi. Les produits en développement ne sont ni vendus ni téléchargeables, aucun prix n'est annoncé à leur sujet et aucune date de sortie n'est garantie. Les descriptions publiées visent à présenter fidèlement les produits disponibles, sans promesse de résultat.</span></p>
+<p><b>Propriété intellectuelle</b><br><span style="color:var(--muted)">La marque WILL'N VEST, les noms des applications et des jeux, les textes, les visuels, les logos et l'ensemble des contenus du site sont protégés par le droit de la propriété intellectuelle. Toute reproduction, diffusion ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.</span></p>
+<p><b>Responsabilités</b><br><span style="color:var(--muted)">WILL'N VEST s'efforce de maintenir le site accessible et ses informations exactes, sans pouvoir garantir une disponibilité permanente ni l'absence d'erreurs. L'utilisateur utilise le site, les applications et les jeux sous sa propre responsabilité, notamment quant à la compatibilité de son matériel et de ses logiciels. Aucun contenu du site ne constitue un conseil en investissement ni une promesse de rendement.</span></p>
+<p><b>Liens externes</b><br><span style="color:var(--muted)">Le site peut contenir des liens vers des sites tiers (hébergeurs, plateformes, réseaux sociaux). WILL'N VEST n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu et à leurs pratiques.</span></p>
+<p><b>Données personnelles</b><br><span style="color:var(--muted)">Le traitement des données personnelles des utilisateurs est décrit dans la page <a href="confidentialite.html" style="color:var(--gold2)">Confidentialité</a>, qui précise les données collectées, leur usage et les droits des utilisateurs.</span></p>
+<p><b>Modification des présentes conditions</b><br><span style="color:var(--muted)">WILL'N VEST peut modifier les présentes conditions d'utilisation à tout moment. La version en vigueur est celle publiée sur cette page ; l'utilisation du site après une modification vaut acceptation de la nouvelle version.</span></p>
+<p><b>Droit applicable</b><br><span style="color:var(--muted)">Les présentes conditions sont régies par le droit français. En cas de litige, et à défaut de résolution amiable, les tribunaux français seront seuls compétents.</span></p>
+<p><b>Contact</b><br><span style="color:var(--muted)">Pour toute question relative au site ou aux présentes conditions : <a href="mailto:contact@willnvest.fr" style="color:var(--gold2)">contact@willnvest.fr</a>.</span></p>
+</div></main>
+<footer><div>© 2026 WILL'N VEST — Marketplace de produits numériques</div>
+<div><a href="contact.html">Contact</a><a href="support.html">Signaler / proposer</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div></footer>
+</div>
+<nav class="bottom-nav"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="catalogue.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Catalogue</a><a href="abonnes.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profil</a><a href="support.html"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M12 8v5M12 16.5h.01"/></svg>Support</a><a href="parametres.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Réglages</a></nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const burger=$('#burger'),side=$('#sidebar'),ov=$('#overlay');
+function closeSide(){side.classList.remove('open');ov.classList.remove('open')}
+if(burger){burger.onclick=()=>{side.classList.add('open');ov.classList.add('open')};ov.onclick=closeSide}
+function toggleMenu(id){const m=$(id);const was=m.classList.contains('open');$$('.menu').forEach(x=>x.classList.remove('open'));if(!was)m.classList.add('open')}
+const av=$('#avatarBtn'),bl=$('#bellBtn');
+if(av)av.onclick=e=>{e.stopPropagation();toggleMenu('#profileMenu')};
+if(bl)bl.onclick=e=>{e.stopPropagation();toggleMenu('#notifMenu')};
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$$('.menu').forEach(x=>x.classList.remove('open'))});
+const KEY='wv-favorites',OLD_KEY='wv-followed';
+const favorites=()=>{try{let raw=localStorage.getItem(KEY);if(raw===null){raw=localStorage.getItem(OLD_KEY);if(raw!==null){localStorage.setItem(KEY,raw);localStorage.removeItem(OLD_KEY)}}const v=JSON.parse(raw||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch(e){return[]}};
+let favToastTimer;
+function showFavToast(msg){let t=$('#wvFavToast');if(!t){t=document.createElement('div');t.id='wvFavToast';t.className='wv-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(favToastTimer);favToastTimer=setTimeout(()=>t.classList.remove('show'),4500)}
+function paintFavorites(){const f=favorites();$$('[data-favorite]').forEach(b=>{const on=f.includes(b.dataset.favorite);const name=b.dataset.product||'ce produit';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',(on?'Retirer ':'Ajouter ')+name+(on?' des favoris':' aux favoris'));b.title=on?'Retirer des favoris':'Ajouter aux favoris';const label=b.querySelector('span');if(label)label.textContent=on?'Favori ✓':'Favori'});['#followCount','#favoriteCount'].forEach(sel=>{const c=$(sel);if(c){c.textContent=f.length;c.title=f.length+' favori'+(f.length>1?'s':'')}})}
+function toggleFavorite(id,btn){let f=favorites();const was=f.includes(id);f=was?f.filter(x=>x!==id):[...f,id];try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}paintFavorites();document.dispatchEvent(new CustomEvent('wv-favorites'));document.dispatchEvent(new CustomEvent('wv-follow'));const name=btn&&btn.dataset.product?btn.dataset.product:'Produit';if(was)showFavToast(name+' retiré de vos favoris.');else if(btn&&btn.dataset.notify==='launch')showFavToast('★ '+name+' ajouté à vos favoris — vous serez prévenu de sa mise en ligne. Aucune date n’est annoncée.');else showFavToast('★ '+name+' ajouté à vos favoris — vous serez prévenu de ses mises à jour.')}
+$$('[data-favorite]').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.favorite,b));
+paintFavorites();
+window.addEventListener('storage',e=>{if(e.key===KEY){paintFavorites();document.dispatchEvent(new CustomEvent('wv-favorites'))}});
+const gs=$('#globalSearch');
+if(gs){gs.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=gs.value.trim();location.href='catalogue.html'+(q?'?q='+encodeURIComponent(q):'')}})}
+</script>
+
+<button class="wv-help-btn" id="wvHelpBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Aide</button>
+<section class="wv-chat" id="wvChat" role="dialog" aria-label="Assistant d'aide WILL'N VEST">
+<div class="wv-chat-head"><button class="wv-chat-close" id="wvChatClose" type="button" aria-label="Fermer">×</button><b>Assistant WILL'N VEST</b><span>Assistant automatique : réponses immédiates aux questions fréquentes (compte, produits, incidents). Une IA conversationnelle complète pourra être branchée plus tard.</span></div>
+<div class="wv-msgs" id="wvMsgs"></div>
+<div class="wv-chips" id="wvChips"></div>
+<form class="wv-chat-form" id="wvChatForm"><input id="wvChatInput" type="text" placeholder="Posez votre question…" aria-label="Votre question" autocomplete="off"><button type="submit">Envoyer</button></form>
+</section>
+
+<script>
+(function(){
+var btn=document.getElementById('wvHelpBtn'),panel=document.getElementById('wvChat'),msgs=document.getElementById('wvMsgs'),chips=document.getElementById('wvChips'),form=document.getElementById('wvChatForm'),input=document.getElementById('wvChatInput');
+if(!btn||!panel)return;
+var MAIL='contact@willnvest.fr';
+var SUGGESTIONS=['Créer un compte','Mot de passe oublié','Mes Heures : qui peut l\u2019utiliser ?','Jouer à Snack','Produits en développement','Signaler un bug ou une idée','Favoris et notifications','Mises à jour des applications','Contacter WILL\u2019N VEST'];
+var KB=[{k:['mise a jour','mises a jour','mettre a jour','nouvelle version','reinstaller','desinstaller','installer la mise'], a:'Quand une application que vous avez téléchargée ou mise en favori reçoit une mise à jour, elle apparaît dans votre <a href="abonnes.html#applications">profil, section « Mes applications et mises à jour »</a>, et dans vos notifications. Vous touchez « Mettre à jour » : la nouvelle version s’installe par-dessus l’ancienne, sans jamais désinstaller ni réinstaller manuellement. Si vous aviez déjà l’application avant de venir sur le site, touchez « J’ai déjà cette application » sur sa carte pour recevoir aussi ses mises à jour. Dans <a href="parametres.html">Paramètres</a>, choisissez l’installation automatique ou la proposition avant installation. Aucune date de mise à jour n’est promise à l’avance.'},
+{k:['mot de passe oublie','oublie mon mot de passe','reinitialiser','reset','perdu mon mot de passe','changer de mot de passe','changer mon mot de passe','nouveau mot de passe'],
+ a:'Depuis l\u2019<a href="abonnes.html">espace abonnés</a>, cliquez sur « Mot de passe oublié ? », saisissez votre adresse e-mail : vous recevrez un e-mail de confirmation, puis vous pourrez créer un nouveau mot de passe. Si vous êtes déjà connecté, le changement se fait dans <a href="parametres.html">Paramètres</a> : saisissez votre mot de passe actuel, puis le nouveau. Pensez à vérifier vos courriers indésirables.'},
+{k:['creer un compte','inscription','s inscrire','ouvrir un compte','profil abonne','compte abonne'],
+ a:'La création de compte se fait dans l\u2019<a href="abonnes.html">espace abonnés</a> : nom affiché, adresse e-mail et mot de passe, puis cliquez sur le lien de confirmation reçu par e-mail pour activer votre compte. Votre profil vous permet de mettre des produits en favori avec l’étoile et d\u2019être informé de leur mise en ligne ou de leurs mises à jour.'},
+{k:['mes heures','vernazza','elingueur','chef de manoeuvre','interimaire','accessud','adecco','manpower'],
+ a:'Mes Heures est en <b>accès réservé</b> : il concerne uniquement les intérimaires élingueurs et chefs de manœuvre en mission chez Vernazza, via les agences Accessud, Adecco et Manpower. Il n\u2019y a pas d\u2019inscription publique. Si vous êtes concerné et rencontrez un problème d\u2019accès, écrivez à <a href="mailto:'+MAIL+'">'+MAIL+'</a> en précisant votre agence et votre métier.'},
+{k:['snack','jeu','jouer'],
+ a:'Snack est disponible et jouable immédiatement dans le navigateur, sur mobile comme sur ordinateur : <a href="https://snack.willnvest.fr">jouer à Snack</a>.'},
+{k:['valkyr','boursikarre','cryptobot','pc doctor','atelier business','mon chauffeur','en developpement','produits en developpement','quand sort','date de sortie','disponible quand','capacites','fonctionnalites'],
+ a:'Pour les produits marqués « En développement », seuls leurs noms sont publiés à ce stade. Aucune information sur leurs capacités, aucun prix et aucune date ne sont annoncés, et je ne peux rien vous promettre à leur sujet. Ajoutez-les à vos favoris avec l’étoile dans le <a href="catalogue.html">catalogue</a> pour être prévenu de leur mise en ligne, sans date annoncée.'},
+{k:['acheter','prix','telecharger','apk','installer','abonnement payant'],
+ a:'Les produits en développement ne sont ni vendus ni téléchargeables, et aucun prix n\u2019est annoncé. Snack est jouable gratuitement dans le navigateur et Mes Heures est en accès réservé. Pour le reste, suivez les produits dans le <a href="catalogue.html">catalogue</a>.'},
+{k:['incident','bug','panne','maintenance','ne fonctionne pas','erreur','probleme technique','sav','assistance','aide technique','signaler','commentaire','retour','idee','suggestion','proposer','amelioration'],
+ a:'Utilisez le formulaire privé <a href="support.html">Signaler / proposer</a> : choisissez Bug, Problème ou Idée de développement, le produit concerné, puis décrivez votre retour. Connecté à votre compte, votre message est transmis directement au support ; sans compte, vous pouvez aussi l\u2019envoyer par e-mail pré-rempli. Dans les deux cas, il n\u2019est pas publié et n\u2019est visible par aucun autre utilisateur. Pour un bug, ajoutez les étapes pour le reproduire et le message d\u2019erreur exact. Je ne peux pas vous promettre de délai de traitement.'},
+{k:['favori','favoris','etoile','nouveaute','mise a jour','mise en ligne','informer','notification','suivre un produit','alerte','prevenir','prevenu'],
+ a:'Touchez l’étoile « Favori » sur la carte d\u2019un produit dans le <a href="catalogue.html">catalogue</a> : vous serez prévenu de sa mise en ligne s\u2019il est en développement, ou de ses mises à jour s\u2019il est déjà disponible ou en accès réservé, sans date promise. Retrouvez vos favoris dans votre <a href="abonnes.html#favoris">espace abonnés</a> et réglez les notifications dans <a href="parametres.html">Paramètres</a>. Connecté à votre compte, vos favoris sont enregistrés sur votre compte et retrouvés sur vos appareils ; sans compte, ils restent sur cet appareil. Les mises en ligne et mises à jour de vos favoris et de vos applications téléchargées apparaissent dans votre profil et vos notifications sur le site.'},
+{k:['securite','donnees','confidentialite','rgpd','supprimer mon compte','suppression de compte','mes donnees'],
+ a:'Vos données de compte servent uniquement au fonctionnement du service : mots de passe hachés (jamais stockés en clair), données isolées par utilisateur, aucun partage commercial. Le détail est dans la page <a href="confidentialite.html">Confidentialité</a>. La suppression de compte se demande depuis les <a href="parametres.html">Paramètres</a> ou par e-mail à <a href="mailto:'+MAIL+'">'+MAIL+'</a>.'},
+{k:['rendement','investissement','trading','conseil financier','gagner de l argent'],
+ a:'Aucun contenu de ce site ne constitue un conseil en investissement ni une promesse de rendement. Pour les produits en développement, aucune information n\u2019est publiée à ce stade.'},
+{k:['contact','contacter','ecrire','email','e-mail','partenariat','devis'],
+ a:'Vous pouvez écrire à <a href="mailto:'+MAIL+'">'+MAIL+'</a>, ou passer par la page <a href="contact.html">Contact</a>. Décrivez votre contexte : produit concerné, cadre d\u2019usage et résultat attendu.'},
+{k:['bonjour','salut','bonsoir'],
+ a:'Bonjour ! Je peux vous aider sur les comptes, Mes Heures, Snack, les produits en développement, les incidents et les nouveautés. Choisissez une suggestion ou posez votre question.'},
+{k:['merci'],
+ a:'Avec plaisir. Autre question ? Vous pouvez aussi écrire à <a href="mailto:'+MAIL+'">'+MAIL+'</a>.'}
+];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,' ')}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function addMsg(html,who){var d=document.createElement('div');d.className='wv-msg '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function answer(q){
+ var n=norm(q);
+ for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(n.indexOf(norm(KB[i].k[j]))!==-1)return KB[i].a}}
+ return 'Je n\u2019ai pas de réponse fiable à cette question, et je préfère ne rien inventer. Écrivez à <a href="mailto:'+MAIL+'?subject='+encodeURIComponent('Question WILL\u2019N VEST')+'&body='+encodeURIComponent(q)+'">'+MAIL+'</a> : votre message partira avec votre question pré-remplie.';
+}
+function ask(q){addMsg(esc(q),'user');setTimeout(function(){addMsg(answer(q),'bot')},250)}
+SUGGESTIONS.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='wv-chip';b.textContent=s;b.onclick=function(){ask(s)};chips.appendChild(b)});
+var greeted=false;
+function toggle(open){panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
+ if(open&&!greeted){greeted=true;addMsg('Bonjour, je suis l\u2019assistant automatique WILL\u2019N VEST. Posez-moi une question sur votre compte, Mes Heures, Snack, un incident ou les nouveautés. Pour les produits en développement, aucune information n\u2019est publiée à ce stade.','bot')}
+ if(open)input.focus()}
+btn.onclick=function(){toggle(!panel.classList.contains('open'))};
+document.getElementById('wvChatClose').onclick=function(){toggle(false)};
+form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q)};
+})();
+</script>
+<script type="module" src="assets/wv-supabase.js"></script></body></html>
