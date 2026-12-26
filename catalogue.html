@@ -327,7 +327,7 @@ const inp=$('#catSearch');if(inp&&q)inp.value=q;
 let cat='Tous';
 function apply(){const v=(inp?inp.value:'').toLowerCase();let n=0;
  $$('.wv-prod-grid .card').forEach(c=>{const favBtn=c.querySelector('[data-favorite]');const ok=(cat==='Tous'||(cat==='Favoris'?favBtn&&favorites().includes(favBtn.dataset.favorite):c.dataset.cat===cat))&&c.dataset.name.includes(v);c.style.display=ok?'':'none';if(ok)n++});
- $$('.wv-group').forEach(g=>{const vis=[...g.querySelectorAll('.card')].some(c=>c.style.display!=='none');g.style.display=vis?'':'none'});
+ $$('.wv-group').forEach(g=>{const vis=[...g.querySelectorAll('.card')].filter(c=>c.style.display!=='none').length;g.style.display=vis?'':'none';const cnt=g.querySelector('.wv-count');if(cnt)cnt.textContent=vis+' produit'+(vis>1?'s':'')});
  const e=$('#empty');if(e){e.style.display=n?'none':'block';e.textContent=cat==='Favoris'?'Aucun favori à afficher. Touchez l’étoile « Favori » sur un produit pour le retrouver ici.':'Aucun produit ne correspond à cette recherche.'}}
 $$('.chip').forEach(ch=>ch.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));ch.classList.add('active');cat=ch.dataset.cat;apply()});
 if(inp)inp.addEventListener('input',apply);document.addEventListener('wv-favorites',apply);apply();
