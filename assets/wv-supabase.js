@@ -520,7 +520,7 @@ function paintBell() {
 }
 
 function paintCards() {
-  $$('[data-favorite="snack"],[data-favorite="mes-heures"]').forEach(btn => {
+  $$('[data-favorite="snack"],[data-favorite="mes-heures"],[data-favorite="atelier-business"]').forEach(btn => {
     const id = btn.dataset.favorite;
     const card = btn.closest('article') || btn.parentElement;
     if (!card) return;
@@ -545,10 +545,10 @@ function paintCards() {
       } catch (err) { toast(err.message); }
     };
   });
-  $$('a[href*="snack.willnvest.fr"],a[href*="mesheures.willnvest.fr"]').forEach(a => {
+  $$('a[href*="snack.willnvest.fr"],a[href*="mesheures.willnvest.fr"],a[href*="atelier.willnvest.fr"]').forEach(a => {
     if (a.dataset.wvInstall) return;
     a.dataset.wvInstall = '1';
-    const id = a.href.includes('mesheures') ? 'mes-heures' : 'snack';
+    const id = a.href.includes('mesheures') ? 'mes-heures' : (a.href.includes('atelier') ? 'atelier-business' : 'snack');
     a.addEventListener('click', () => {
       if (!state.installations[id]) {
         const latest = latestRelease(id);
