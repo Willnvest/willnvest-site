@@ -422,9 +422,9 @@ if(!btn||!box)return;
 btn.onclick=function(){box.style.display=box.style.display==='none'?'':'none';if(box.style.display!=='')document.getElementById('curPwd').focus()};
 })();
 </script>
-<script type="module" src="assets/wv-supabase.js"></script>
+<script type="module" src="assets/wv-supabase.js?v=20261226-2"></script>
 <script type="module">
-import { state, ready, signIn, updatePassword, updateProfile, toast } from './assets/wv-supabase.js';
+import { state, ready, signIn, updatePassword, updateProfile, toast } from './assets/wv-supabase.js?v=20261226-2';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const PREF_MAP = { news: 'pref_news', updates: 'pref_updates', favLaunch: 'pref_fav_launch',

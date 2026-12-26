@@ -444,9 +444,9 @@ document.getElementById('wvChatClose').onclick=function(){toggle(false)};
 form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q)};
 })();
 </script>
-<script type="module" src="assets/wv-supabase.js"></script>
+<script type="module" src="assets/wv-supabase.js?v=20261226-2"></script>
 <script type="module">
-import { state, ready, submitSupportMessage, toast } from './assets/wv-supabase.js';
+import { state, ready, submitSupportMessage, toast } from './assets/wv-supabase.js?v=20261226-2';
 const $ = s => document.querySelector(s);
 
 function paintMode() {

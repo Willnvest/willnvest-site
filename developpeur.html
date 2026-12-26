@@ -362,10 +362,10 @@ $('#chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:a
 +'<path d="'+area+'" fill="url(#g)"/><path d="'+line+'" fill="none" stroke="#f0c040" stroke-width="2.5" stroke-linejoin="round"/>'
 +'<circle cx="'+pts[pts.length-1][0]+'" cy="'+pts[pts.length-1][1]+'" r="4.5" fill="#ffe08a"/></svg>';
 </script>
-<script type="module" src="assets/wv-supabase.js"></script>
+<script type="module" src="assets/wv-supabase.js?v=20261226-2"></script>
 <script type="module">
 import { state, ready, adminCounts, publishRelease, listSupportMessages,
-  setSupportStatus, esc, toast, PRODUCT_META, PRODUCTS } from './assets/wv-supabase.js';
+  setSupportStatus, esc, toast, PRODUCT_META, PRODUCTS } from './assets/wv-supabase.js?v=20261226-2';
 const $ = s => document.querySelector(s);
 const STATUS = { new: 'Nouveau', read: 'Lu', in_progress: 'En cours', done: 'Traité', wont_fix: 'Non retenu' };
 let loaded = false;
@@ -464,7 +464,7 @@ ready.then(paint);
 <script type="module">
 import { state, ready, esc, toast, PRODUCTS, PRODUCT_META, adminListProfiles,
   adminSetProfileStatus, adminSetVisibility, listVisibility, adminListPromotions,
-  adminSavePromotion, adminDeletePromotion } from './assets/wv-supabase.js';
+  adminSavePromotion, adminDeletePromotion } from './assets/wv-supabase.js?v=20261226-2';
 const $ = s => document.querySelector(s);
 const STATUSES = [['actif','Actif'],['restreint','Restreint'],['suspendu','Suspendu'],['banni','Banni']];
 

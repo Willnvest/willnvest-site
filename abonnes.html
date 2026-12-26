@@ -469,9 +469,9 @@ step2.onsubmit=function(e){e.preventDefault();
  document.getElementById('okNewPwd').textContent=''};
 })();
 </script>
-<script type="module" src="assets/wv-supabase.js"></script>
+<script type="module" src="assets/wv-supabase.js?v=20261226-2"></script>
 <script type="module">
-import { state, ready, signUp, signIn, signOut, requestPasswordReset, updatePassword, toast } from './assets/wv-supabase.js';
+import { state, ready, signUp, signIn, signOut, requestPasswordReset, updatePassword, toast } from './assets/wv-supabase.js?v=20261226-2';
 const $ = s => document.querySelector(s);
 const emailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 const pwdOk = v => v.length >= 10 && /[a-z]/.test(v) && /[A-Z]/.test(v) && /\d/.test(v);
