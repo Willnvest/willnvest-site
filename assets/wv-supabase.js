@@ -12,7 +12,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 
 export const PRODUCTS = ['mes-heures', 'snack', 'pc-doctor', 'valkyria',
-  'atelier-business', 'boursikarre', 'cryptobot', 'mon-chauffeur'];
+  'atelier-business', 'boursikarre', 'cryptobot'];
 
 export const PRODUCT_META = {
   'mes-heures': { name: 'Mes Heures', status: 'Accès réservé', notify: 'updates' },
@@ -21,8 +21,7 @@ export const PRODUCT_META = {
   'boursikarre': { name: 'Boursikarré Auto Trader', status: 'En développement', notify: 'launch' },
   'cryptobot': { name: 'Cryptobot Auto Trader', status: 'En développement', notify: 'launch' },
   'pc-doctor': { name: 'PC Doctor', status: 'En développement', notify: 'launch' },
-  'atelier-business': { name: 'Atelier Business', status: 'En développement', notify: 'launch' },
-  'mon-chauffeur': { name: 'Mon Chauffeur', status: 'En développement', notify: 'launch' },
+  'atelier-business': { name: 'Atelier Business', status: 'Disponible', notify: 'updates' },
 };
 
 const SITE = 'https://willnvest.fr';
@@ -38,6 +37,8 @@ export const state = {
   installations: {},    // slug -> {version, source, installed_at}
   releases: [],         // lignes releases publiées, plus récentes d'abord
   news: [],             // lignes news publiées, plus récentes d'abord
+  visibility: {},       // product_id -> bool (table product_visibility)
+  promotions: [],       // promotions actives (table promotions)
 };
 
 const $ = s => document.querySelector(s);
@@ -221,6 +222,7 @@ export function latestRelease(productId) {
   return state.releases.find(r => r.product_id === productId) || null;
 }
 export async function submitSupportMessage(payload) {
+  if (state.profile && state.profile.status === 'restreint') throw new Error('Votre compte est restreint : l\'envoi de messages au support est désactivé.');
   if (!state.user) throw new Error('Connectez-vous pour envoyer votre message directement au support.');
   const { error } = await supabase.from('support_messages').insert({
     user_id: state.user.id,
@@ -257,6 +259,46 @@ async function countRows(table, filter) {
   const { count, error } = await q;
   if (error) fail(error);
   return count ?? 0;
+}
+export async function listVisibility() {
+  const { data, error } = await supabase.from('product_visibility').select('product_id,visible');
+  if (error) throw error;
+  const out = {};
+  for (const r of data || []) out[r.product_id] = r.visible;
+  return out;
+}
+export async function listPromotions() {
+  const { data, error } = await supabase.from('promotions').select('*').eq('active', true).order('created_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+export async function adminListProfiles() {
+  const { data, error } = await supabase.from('profiles')
+    .select('id,display_name,email,role,status,created_at').order('created_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+export async function adminSetProfileStatus(id, status) {
+  const { error } = await supabase.from('profiles').update({ status }).eq('id', id);
+  if (error) throw error;
+}
+export async function adminSetVisibility(productId, visible) {
+  const { error } = await supabase.from('product_visibility')
+    .upsert({ product_id: productId, visible, updated_at: new Date().toISOString() });
+  if (error) throw error;
+}
+export async function adminListPromotions() {
+  const { data, error } = await supabase.from('promotions').select('*').order('created_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+export async function adminSavePromotion(row) {
+  if (row.id) { const { error } = await supabase.from('promotions').update(row).eq('id', row.id); if (error) throw error; }
+  else { const { error } = await supabase.from('promotions').insert(row); if (error) throw error; }
+}
+export async function adminDeletePromotion(id) {
+  const { error } = await supabase.from('promotions').delete().eq('id', id);
+  if (error) throw error;
 }
 export async function adminCounts() {
   const [profiles, favorites, installations, releases, supportNew, supportTotal] = await Promise.all([
@@ -623,6 +665,20 @@ function paintUpdatePref() {
   });
 }
 
+function paintVisibilityPromos() {
+  $$('[data-favorite]').forEach(b => {
+    const card = b.closest('.card');
+    if (card && state.visibility[b.dataset.favorite] === false) card.style.display = 'none';
+  });
+  $$('[data-wv-promos]').forEach(box => {
+    if (!state.promotions.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
+    box.style.display = '';
+    box.innerHTML = state.promotions.map(p =>
+      '<div class="panel" style="border-color:rgba(240,192,64,.55);background:rgba(240,192,64,.08);margin:0 0 18px"><b style="font-size:1.05rem">' +
+      esc(p.title) + '</b>' + (p.body ? '<p style="color:var(--muted);margin:6px 0 0">' + esc(p.body) + '</p>' : '') + '</div>').join('');
+  });
+}
+
 export function paintAll() {
   paintProfileMenu();
   paintFavorites();
@@ -631,6 +687,7 @@ export function paintAll() {
   paintApps();
   paintNouveautes();
   paintUpdatePref();
+  paintVisibilityPromos();
   document.dispatchEvent(new CustomEvent('wv-favorites'));
 }
 
@@ -639,6 +696,13 @@ export function paintAll() {
 // ---------------------------------------------------------------------------
 async function loadUserData() {
   state.profile = await getProfile().catch(() => null);
+  if (state.profile && (state.profile.status === 'suspendu' || state.profile.status === 'banni')) {
+    const st = state.profile.status;
+    try { await supabase.auth.signOut(); } catch (e) { /* session déjà fermée */ }
+    toast(st === 'banni' ? 'Ce compte a été banni du site.' : 'Ce compte est suspendu. Contactez le support à contact@willnvest.fr.');
+    state.profile = null;
+    return;
+  }
   await migrateLocalDataOnce(state.user.id).catch(() => { /* réessai à la prochaine connexion */ });
   state.profile = await getProfile().catch(() => state.profile);
   const [favs, inst] = await Promise.all([
@@ -671,12 +735,16 @@ export const ready = (async () => {
   state.favorites = localFavorites();
   state.installations = localInstallations();
   paintAll();
-  const [releases, news] = await Promise.all([
+  const [releases, news, visibility, promotions] = await Promise.all([
     listReleases().catch(() => []),
     listNews().catch(() => []),
+    listVisibility().catch(() => ({})),
+    listPromotions().catch(() => []),
   ]);
   state.releases = releases;
   state.news = news;
+  state.visibility = visibility;
+  state.promotions = promotions;
   let session = null;
   try { session = await getSession(); } catch (e) { session = null; }
   await applySession(session, 'INITIAL_SESSION');
@@ -697,4 +765,6 @@ export const ready = (async () => {
 window.WV = { supabase, state, ready, signUp, signIn, signOut, requestPasswordReset,
   updatePassword, getProfile, updateProfile, toggleFavorite, markInstalled,
   submitSupportMessage, publishRelease, listSupportMessages, setSupportStatus,
-  adminCounts, latestRelease, toast, esc, frError, paintAll, PRODUCT_META, PRODUCTS };
+  adminCounts, latestRelease, toast, esc, frError, paintAll, PRODUCT_META, PRODUCTS,
+  listVisibility, listPromotions, adminListProfiles, adminSetProfileStatus,
+  adminSetVisibility, adminListPromotions, adminSavePromotion, adminDeletePromotion };
