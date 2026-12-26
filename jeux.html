@@ -240,6 +240,14 @@ footer a{color:var(--gold2);text-decoration:none;margin-left:18px}
 .wv-have-btn{margin-top:8px;background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:.85rem}
 .wv-have-btn[disabled]{opacity:.65;cursor:default}
 .wv-radio-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.wv-radio-row input{margin-top:4px;accent-color:var(--gold)}
+</style><style id="wv-order-style">
+.wv-group{margin-top:6px}
+.wv-group h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wv-count{font-family:Inter,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(240,192,64,.4);background:rgba(240,192,64,.1);border-radius:999px;padding:4px 12px}
+.dev-grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.dev-grid .card .thumb{height:82px}
+.dev-grid .card .body{padding:16px 18px}
+.dev-grid .card h3{font-size:1.05rem}
 </style></head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -279,11 +287,10 @@ footer a{color:var(--gold2);text-decoration:none;margin-left:18px}
 <h1>Jeux</h1><p class="lead">Des expériences ludiques qui servent aussi de banc d'essai à nos interfaces mobiles.</p>
 <div class="actions"><a class="btn ghost" href="catalogue.html">Retour au catalogue</a></div></div>
 <div class="hero-img" style="background-image:url(assets/snack.webp)"></div></section>
-<h2>Produits de cet univers</h2><p class="sub">Statut réel de chaque produit, sans surpromesse.</p>
-<div class="grid"><article class="card" data-cat="Jeux" data-name="snack">
+<section class="wv-group" data-group="online"><h2>En ligne <span class="wv-count">1 produit</span></h2><p class="sub">du dernier publié au premier publié</p><div class="grid wv-prod-grid"><article class="card" data-cat="Jeux" data-name="snack">
 <div class="thumb" style="background-image:url(assets/snack.webp)"><span class="badge ">Disponible</span><button class="fav-btn" data-favorite="snack" data-product="Snack" data-status="Disponible" data-notify="updates" type="button" aria-pressed="false" aria-label="Ajouter Snack aux favoris" title="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>Favori</span></button></div>
 <div class="body"><p class="cat-name">Jeux</p><h3>Snack</h3><p>Jeu d'arcade moderne, jouable immédiatement dans le navigateur, sur mobile comme sur ordinateur. Version 1.9.0 en ligne.</p>
-<div class="foot"><a class="btn small" href="https://snack.willnvest.fr">Jouer</a><span class="fav-hint">★ Être prévenu des mises à jour</span></div><p class="support-card-link"><a href="support.html?produit=snack" aria-label="Signaler un bug ou proposer une idée pour Snack">Signaler un bug / une idée →</a></p></div></article></div></main>
+<div class="foot"><a class="btn small" href="https://snack.willnvest.fr">Jouer</a><span class="fav-hint">★ Être prévenu des mises à jour</span></div><p class="support-card-link"><a href="support.html?produit=snack" aria-label="Signaler un bug ou proposer une idée pour Snack">Signaler un bug / une idée →</a></p></div></article></div></section></main>
 <footer><div>© 2026 WILL'N VEST — Marketplace de produits numériques</div>
 <div><a href="contact.html">Contact</a><a href="support.html">Signaler / proposer</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div></footer>
 </div>
